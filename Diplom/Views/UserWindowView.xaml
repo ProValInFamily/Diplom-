@@ -1,0 +1,139 @@
+﻿<Window x:Class="Diplom.View.UserWindowView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Diplom.View"
+      xmlns:converters="clr-namespace:Diplom.Converters"
+      mc:Ignorable="d" 
+      WindowState="Maximized"
+      d:DesignHeight="450" d:DesignWidth="800">
+    <!--"#878A99"-->
+    <Window.Resources>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <ControlTemplate x:Key="ButtonTemplate" TargetType="Button">
+            <Border x:Name="BorderElement" 
+                    BorderBrush= "Black"
+                    BorderThickness="1" 
+                    CornerRadius="3" 
+                    TextBlock.Foreground="#202136" 
+                    TextBlock.TextAlignment="Center" 
+                    TextBlock.FontSize="14">
+                <ContentPresenter RecognizesAccessKey="True" Margin="2"/>
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F7F8FC" TargetName="BorderElement"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#DCDFEE" TargetName="BorderElement"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+        <Style TargetType="Grid" x:Key="SlidingMenuStyle">
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <TranslateTransform X="-250"/>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding MenuShow}" Value="True">
+                    <Setter Property="Visibility" Value="Visible"/>
+                    <DataTrigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(TranslateTransform.X)" To="0" Duration="0:0:0.3" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </DataTrigger.EnterActions>
+                    <DataTrigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(TranslateTransform.X)" To="-250" Duration="0:0:0.3" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </DataTrigger.ExitActions>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="30*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            
+        </Grid.RowDefinitions>
+        <TextBlock Text="{Binding DateTimeNow}" HorizontalAlignment="Center" VerticalAlignment="Top" Grid.ColumnSpan="2" Width="222" Height="50" FontSize="20" Foreground="Black"/>
+        <Grid Grid.Column="0" Panel.ZIndex="2">
+            <Button Width="35" Height="35" VerticalAlignment="Top" HorizontalAlignment="Left" Command="{Binding ShowMenuButtonCommand}" Background="Transparent" BorderBrush="Transparent">
+                <Image Source="/Images/BurgerBar.png" Height="30" Width="30"/>
+                <Button.ToolTip>
+                    <ToolTip>
+                        Список окон
+                    </ToolTip>
+                </Button.ToolTip>
+            </Button>
+        </Grid>
+        <Grid Grid.Column="0" Grid.Row="0" Grid.RowSpan="2" Background="#FFA4D2FD" Panel.ZIndex="1" Style="{StaticResource SlidingMenuStyle}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="5">
+                <StackPanel>
+                    <!--открывает окно своего профиля-->
+                    <Button Command="{Binding ShowProfilViewButtonCommand}" Height="50" Margin="5" Template="{StaticResource ButtonTemplate}">
+                        <Image RenderOptions.BitmapScalingMode="HighQuality" Source="/Images/Profile.png" Width="45" Margin="0,0,0,-1"/>
+                        <Button.ToolTip>
+                            <ToolTip>
+                                Профиль
+                            </ToolTip>
+                        </Button.ToolTip>
+                    </Button>
+                    <!--открывает окно с файловой системой-->
+                    <Button Command="{Binding ShowFilesViewButtonCommand}" Height="50" Margin="5" Template="{StaticResource ButtonTemplate}">
+                        <Image RenderOptions.BitmapScalingMode="HighQuality" Source="/Images/Files.png" Height="45"/>
+                        <Button.ToolTip>
+                            <ToolTip>
+                                Файловая система
+                            </ToolTip>
+                        </Button.ToolTip>
+                    </Button>
+                    <!--открывает окно с задачами-->
+                    <Button Command="{Binding ShowAcceptsViewButtonCommand}" Height="50" Margin="5" Template="{StaticResource ButtonTemplate}">
+                        <Image RenderOptions.BitmapScalingMode="HighQuality" Source="/Images/accepts.png" Height="45"/>
+                        <Button.ToolTip>
+                            <ToolTip>
+                                Задачи
+                            </ToolTip>
+                        </Button.ToolTip>
+                    </Button>
+                    <!--открывает окно с расчётами-->
+                    <Button Command="{Binding ShowCalculatesViewButtonCommand}" Height="50" Margin="5" Template="{StaticResource ButtonTemplate}">
+                        <Image RenderOptions.BitmapScalingMode="HighQuality"  Source="/Images/Calculate.png" Height="45"/>
+                        <Button.ToolTip>
+                            <ToolTip>
+                                Расчёты
+                            </ToolTip>
+                        </Button.ToolTip>
+                    </Button>
+                    <!--открывает окно с формами заполнения-->
+                    <Button Command="{Binding ShowApplicationsFormsViewButtonCommand}" Height="50" Margin="5" Template="{StaticResource ButtonTemplate}">
+                        <Image RenderOptions.BitmapScalingMode="HighQuality"  Source="/Images/Applications.png" Height="45" Width="50"/>
+                        <Button.ToolTip>
+                            <ToolTip>
+                                Заполнение форм
+                            </ToolTip>
+                        </Button.ToolTip>
+                    </Button>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+        <Grid Grid.Column="0" Grid.ColumnSpan="2" Background="White">
+            
+            <ContentControl Content="{Binding CurrentView.View}"/>
+        </Grid>
+    </Grid>
+</Window>

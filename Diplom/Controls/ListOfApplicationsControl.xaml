@@ -1,0 +1,216 @@
+﻿<UserControl x:Class="Diplom.Controls.ListOfApplicationsControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Diplom.Controls"
+             xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid Background="White" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+       
+        
+        
+        
+        <TextBlock Text="ID" 
+        Grid.ColumnSpan="2"
+        Grid.Row="0" 
+        HorizontalAlignment="Center" 
+        FontSize="30" 
+        VerticalAlignment="Center"/>
+
+        <TextBox x:Name="IdText" 
+                 Grid.Column="2" 
+                 IsEnabled="False"
+                 Grid.ColumnSpan="5" 
+                 Background="Aqua" />
+
+        <TextBlock Text="ФИО" 
+        Grid.Row="1"
+        HorizontalAlignment="Center" 
+        FontSize="30" 
+        VerticalAlignment="Center"
+        Grid.ColumnSpan="2"/>
+
+        <TextBox x:Name="FIOText"
+        IsEnabled="False" 
+        Grid.Column="2" 
+        Grid.Row="1" 
+        Grid.ColumnSpan="5" 
+        Background="Lavender"/>
+
+        <TextBlock Text="Дата:"
+               HorizontalAlignment="Center" 
+               FontSize="30" 
+               VerticalAlignment="Center"
+               Grid.Row="2"
+               Grid.ColumnSpan="2"/>
+
+        <TextBox x:Name="DateText"
+        IsEnabled="False" 
+        Grid.Column="2" 
+        Grid.Row="2" 
+        Grid.ColumnSpan="5" 
+        Background="BlueViolet" />
+
+
+
+        <TextBlock Text="Почта: " 
+               HorizontalAlignment="Center" 
+               FontSize="30" 
+               VerticalAlignment="Center"
+               Grid.Row="3"
+               Grid.ColumnSpan="2"/>
+
+        <TextBox x:Name="EmailText"
+        IsEnabled="False" 
+        Grid.Column="2" 
+        Grid.Row="3" 
+        Grid.ColumnSpan="5" 
+        Background="Bisque" />
+
+        <TextBlock Text="Номер телефона:"
+               HorizontalAlignment="Center" 
+               FontSize="30" 
+               VerticalAlignment="Center"
+               Grid.Column="0"
+               Grid.ColumnSpan="2"
+               Grid.Row="4"/>
+
+        <TextBox x:Name="PhoneText"            
+            IsEnabled="False" 
+            Grid.Column="2" 
+            Grid.Row="4" 
+            Grid.ColumnSpan="5" 
+            Background="Yellow"/>
+
+
+        <TextBlock Text="Информация: " 
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center"
+        FontSize="30" 
+        Grid.Column="0"
+        Grid.ColumnSpan="2"
+        Grid.Row="5" 
+        Grid.RowSpan="2"/>
+
+        <ScrollViewer Grid.Column="2" Grid.Row="5" Grid.ColumnSpan="5" Grid.RowSpan="2">
+            <TextBox x:Name="InfoText" IsEnabled="False"/>
+        </ScrollViewer>
+
+        <Button 
+        Grid.Column="1" 
+        Grid.Row="9" 
+        Background="#FFA4D2FD" 
+        Grid.ColumnSpan="1" 
+        HorizontalAlignment="Left" 
+        Width="100" 
+        Content="&lt;-" 
+        FontSize="30" 
+        Click="PrevContentCommand">
+            <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="20"/>
+                </Style>
+            </Button.Resources>
+        </Button>
+
+        <Button 
+        Grid.Column="2" 
+         Grid.ColumnSpan="2"
+        Grid.Row="9" 
+        HorizontalAlignment="Center"
+        Background="#FFA4D2FD" 
+        Grid.RowSpan="1" 
+        Content="Создать" 
+        Width="190"
+        FontSize="20" 
+        Click="CreateButtonCommand">
+            <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="20"/>
+                </Style>
+            </Button.Resources>
+        </Button>
+
+        <Button 
+        Grid.Column="4" 
+        Grid.Row="9" 
+        Background="#FFA4D2FD"
+        HorizontalAlignment="Center"
+        Grid.RowSpan="1" 
+        Content="Изменить" 
+        Width="190"
+        FontSize="20" 
+        Click="EditorButtonCommand">
+            <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="20"/>
+                </Style>
+            </Button.Resources>
+        </Button>
+
+        <Button 
+        Grid.Column="5"
+        Grid.Row="9" 
+        Background="#FFA4D2FD"
+        Grid.RowSpan="1" 
+        Content="Сохранить" 
+        HorizontalAlignment="Center"
+        Width="190"
+        FontSize="20" 
+        Click="SaveButtonCommand">
+            <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="20"/>
+                </Style>
+            </Button.Resources>
+        </Button>
+
+        <Button 
+        Grid.Column="6" 
+        Grid.Row="9" 
+        Background="#FFA4D2FD" 
+        Grid.ColumnSpan="1" 
+        HorizontalAlignment="Right" 
+        Width="100" 
+        Content="->" 
+        FontSize="30" 
+        Click="NextContentCommand">
+            <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="20"/>
+                </Style>
+            </Button.Resources>
+        </Button>
+        
+        <Button Grid.Column="7" x:Name="calendarDisplay" Content="..." HorizontalAlignment="Left"  Grid.Row="2" VerticalAlignment="Center" Click="CalendarVisibleClick" Background="White" BorderBrush="White" Height="18" IsEnabled="False" />
+        <Popup Name="CalendarPopup" PlacementTarget="{Binding ElementName=ShowCalendarButton}" Placement="Mouse" StaysOpen="False" Grid.Column="6" Grid.Row="3" >
+            <Calendar Name="Calendar"  HorizontalAlignment="Right"  SelectedDatesChanged="Calendar_SelectedDatesChanged"/>
+        </Popup>
+
+
+    </Grid>
+</UserControl>
